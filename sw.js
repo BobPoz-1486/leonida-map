@@ -1,6 +1,6 @@
 // Keeps the Leonida map working offline. Version changes with the app's files.
-const CACHE = 'leonida-500a10bf0a';
-const FILES = ["./", "index.html", "manifest.json", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "traces/ambrosia.svg", "traces/eastvc.svg", "traces/grassrivers.svg", "traces/hamlet.svg", "traces/keys.svg", "traces/north.svg", "traces/northwest.svg", "traces/vicecity.svg", "traces/waningsands.svg", "traces/westcentral.svg"];
+const CACHE = 'leonida-29366d8ace';
+const FILES = ["./", "index.html", "manifest.json", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "ambrosia.svg", "eastvc.svg", "grassrivers.svg", "hamlet.svg", "keys.svg", "north.svg", "northwest.svg", "vicecity.svg", "waningsands.svg", "westcentral.svg"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('leonida-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
 self.addEventListener('fetch', e => {
